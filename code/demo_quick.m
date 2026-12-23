@@ -6,7 +6,7 @@ j = B.x>P.xa+P.Nc*P.Lam+.01 & B.x<P.xa+P.L-.015;
 q = polyfit(B.x(j),unwrap(angle(S.p(j,1))),1);
 fprintf('R = %.4f  T = %.5f  c(throat) = %.2f m/s  U(throat) = %.2f m/s\n',S.R,S.T,-P.w/q(1),mean(B.U(j)));
 fprintf('incident amplitude for mean beta = 1 : %.0f Pa\n',1/mean(1./B.beta1(j)));
-R = track_particles(S,P0,2e-6,600,(P.xa-.03)*ones(1,12),zeros(1,12),(0:11)/3/P.f0,.034);
+R = track_particles(S,P0,2e-6,600,P.xa-.03-(0:11)/3*P.U0/P.f0,zeros(1,12),0,.034);
 r = grouping_number(R,P.xa+P.L+.01,P.w); fprintf('grouping number r = %.3f\n',r);
 figure; subplot(2,1,1); imagesc(S.G.x*1e3,S.G.y*1e3,real(S.p).'); axis xy; caxis([-1.3 1.3]); colorbar
 xlabel('x (mm)'); ylabel('y (mm)'); title('p / incident amplitude');

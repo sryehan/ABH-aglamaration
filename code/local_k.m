@@ -6,7 +6,8 @@ function [k, q] = local_k(P, h, D, U, bc)
 %   bc = 'disp' continuity of normal displacement (Ingard-Myers).
 if nargin < 5, bc = 'vel'; end
 w = P.w; [re,Ce] = slit_fluid(P,w,P.d);
-Y = 1i*tan(w*sqrt(re*Ce)*D)*sqrt(Ce/re)*P.d/P.Lam;
+if ~isfield(P,'dl'), P.dl = 0; end                    % optional end correction of the slits (m)
+Zc = sqrt(re/Ce); Y = P.d/P.Lam/(Zc/(1i*tan(w*sqrt(re*Ce)*D)) + 1i*w*P.rho0*P.dl);
 q = sqrt(-1i*w*P.rho0*Y/h);
 for it = 1:100
   F = q*tanh(q*h) + 1i*w*P.rho0*Y;  q = q - F/(tanh(q*h)+q*h/cosh(q*h)^2);
